@@ -1,3 +1,5 @@
+import { apiUrl } from "./apiBase.js";
+
 const TOKEN_KEY = "sarg_token";
 
 export function getToken() {
@@ -17,7 +19,7 @@ async function request(path, options = {}) {
   }
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(apiUrl(path), { ...options, headers });
   const text = await res.text();
   let data;
   try {
@@ -75,7 +77,7 @@ export const api = {
     const headers = {};
     const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
-    const res = await fetch(`/api/reports/${reportId}/pdf`, { headers });
+    const res = await fetch(apiUrl(`/api/reports/${reportId}/pdf`), { headers });
     if (!res.ok) {
       const text = await res.text();
       let data;
